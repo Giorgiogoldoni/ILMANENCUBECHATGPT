@@ -1,9 +1,13 @@
 """Build summary metrics and correlations from data/prices/adjusted_close.csv."""
 from pathlib import Path
+import sys
 import pandas as pd
-from src.metrics import calculate_metrics, correlation_matrix
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.metrics import calculate_metrics, correlation_matrix
 INPUT = ROOT / "data" / "prices" / "adjusted_close.csv"
 OUT = ROOT / "reports"
 OUT.mkdir(exist_ok=True)
