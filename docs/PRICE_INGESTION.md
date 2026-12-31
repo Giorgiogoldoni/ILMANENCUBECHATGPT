@@ -16,11 +16,11 @@ Le colonne del file `data/prices/adjusted_close.csv` sono sempre ISIN, non ticke
 Gli altri 19 candidati restano esclusi finché il simbolo del provider non è verificato. Non viene applicato automaticamente il suffisso `.MI` a un ticker.
 
 ## Esecuzione
-Il workflow `Refresh verified ETF prices` può essere avviato manualmente e ha una pianificazione nei giorni feriali alle 17:30 UTC. Scarica i prezzi, calcola metriche e correlazioni, e committa gli aggiornamenti.
+Il workflow `Refresh verified ETF prices` può essere avviato manualmente e ha una pianificazione nei giorni feriali alle 17:30 UTC. Scarica i prezzi, calcola metriche e correlazioni, genera `reports/data_quality.csv` con copertura, ultimo dato e anzianità del dato, e committa gli aggiornamenti.
 
 ## Controlli e limiti
 - I test unitari verificano il filtro delle sole righe verificate e il formato ISIN dell'output.
 - Una pagina Yahoo attiva conferma l'esistenza del simbolo, ma non garantisce copertura storica continua né assenza di revisioni del provider.
-- I dati possono avere ritardi, buchi o correzioni; prima di usare le metriche occorre monitorare freschezza, date mancanti e copertura.
+- I dati possono avere ritardi, buchi o correzioni; `reports/data_quality.csv` rende visibili copertura, missing ratio e freschezza (OK fino a 7 giorni di calendario, altrimenti CHECK).
 - Il motore resta descrittivo: nessun segnale, peso o ordine viene generato.
 - La disponibilità su Fineco è un controllo separato e resta da confermare nel conto dell'utente.
