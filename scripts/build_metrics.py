@@ -36,7 +36,7 @@ for isin in prices.columns:
         "observations": int(valid.size),
         "first_date": str(valid.index[0].date()) if not valid.empty else "",
         "last_date": str(last_date) if last_date else "",
-        "missing_ratio": float(series.isna().mean()),
+        "missing_ratio": float(series.loc[valid.index[0]:valid.index[-1]].isna().mean()) if not valid.empty else 1.0,
         "latest_age_calendar_days": age_days,
         "freshness": "OK" if age_days is not None and age_days <= 7 else "CHECK",
     })
