@@ -1,0 +1,29 @@
+name: Refresh verified ETF prices
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 17 * * 1-5"
+permissions:
+  contents: write
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python scripts/fetch_prices.py
+      - run: python scripts/build_metrics.py
+      - name: Commit refreshed prices and metrics
+        run: |
+          if [[ -n "$(git status --porcelain data/prices/adjusted_close.csv reports/)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/prices/adjusted_close.csv reports/
+            git commit -m "Refresh verified ETF prices and metrics"
+            git push
+          else
+            echo "No price or report changes."
+          fi
