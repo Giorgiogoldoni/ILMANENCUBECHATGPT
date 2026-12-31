@@ -1,0 +1,31 @@
+project: ILMANENCUBECHATGPT
+base_currency: EUR
+universe:
+  target_size: 25-35
+  ucits_only: true
+  european_listings_preferred: true
+  fineco_accessible_to_be_verified: true
+  leverage_allowed: false
+  short_selling_allowed: false
+  accumulating_preferred: true
+portfolio:
+  strategic_allocation: not_active
+  dynamic_allocation: research_only
+  max_single_etf_weight: 0.10
+  max_single_issuer_weight: 0.25
+  max_single_asset_class_weight: 0.60
+  rebalance_frequency: monthly_review
+  turnover_control: required
+  risk_budgeting: required
+tactical_overlay:
+  kama_cloud: separate_module
+  source_repository: KAMACLOUDELASTIC
+  direct_dependency: false
+data:
+  free_sources_preferred: true
+  stale_data_check: required
+  prices_adjusted_for_distributions: preferred
+  missing_data_policy: explicit
+status:
+  live_signals: false
+  real_orders: false
