@@ -11,6 +11,8 @@ Progetto autonomo per ricerca, classificazione e costruzione di un portafoglio q
 - Nessun ordine reale: pesi e segnali saranno simulati e validati.
 - KAMA Cloud, se integrato, resterà un livello tattico separato.
 
+[Dashboard ETF](docs/index.html) · [Universo ETF](data/etf_universe_candidates.csv)
+
 ## Stato del progetto
 - Framework teorico e universo iniziale di 25 ETF candidati documentati.
 - Negoziabilità Fineco non ancora verificata: nessuno dei 25 è certificato come acquistabile su Fineco.
