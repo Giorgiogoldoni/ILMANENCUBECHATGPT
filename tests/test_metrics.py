@@ -7,9 +7,10 @@ from src.metrics import calculate_metrics, correlation_matrix
 class MetricsTests(unittest.TestCase):
     def setUp(self):
         idx = pd.bdate_range("2024-01-01", periods=300)
+        base = 100 * (1.001 ** np.arange(300))
         self.prices = pd.DataFrame({
-            "ETF_A": 100 * (1.001 ** np.arange(300)),
-            "ETF_B": 100 * (1.0005 ** np.arange(300)),
+            "ETF_A": base,
+            "ETF_B": 2 * base,
         }, index=idx)
 
     def test_metrics_columns_and_positive_trend(self):
