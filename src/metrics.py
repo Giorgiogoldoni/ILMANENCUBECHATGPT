@@ -48,5 +48,5 @@ def calculate_metrics(prices: pd.DataFrame, periods_per_year: int = 252) -> pd.D
 
 def correlation_matrix(prices: pd.DataFrame, min_periods: int = 60) -> pd.DataFrame:
     """Pairwise daily-return correlations; pairs need at least min_periods."""
-    returns = prices.sort_index().pct_change()
+    returns = prices.sort_index().pct_change(fill_method=None)
     return returns.corr(min_periods=min_periods)
