@@ -41,7 +41,7 @@ Progetto autonomo per ricerca, classificazione e costruzione di un portafoglio q
 
 ## Stato
 
-Repository inizializzato. Archivio di 25 ETF UCITS candidati creato in `data/etf_universe_candidates.csv`; classificazione e limiti documentati in `docs/ETF_UNIVERSE_REVIEW.md`. Nessun ETF è ancora approvato per il portafoglio e nessuna allocazione o segnalazione operativa è attiva.
+Repository inizializzato. Archivio di 25 ETF UCITS candidati creato in `data/etf_universe_candidates.csv`; classificazione e limiti documentati in `docs/ETF_UNIVERSE_REVIEW.md`. La negoziabilità su Fineco è ancora da verificare per tutti i 25 ISIN: stato e procedura sono in `docs/FINECO_TRADABILITY_CHECK.md`. Nessun ETF è ancora approvato per il portafoglio e nessuna allocazione o segnalazione operativa è attiva.
 
 ## Avvertenza
 
