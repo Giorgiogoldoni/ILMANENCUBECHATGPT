@@ -63,7 +63,10 @@ def main():
         for isin in fresh.columns:
             new_col = f"{isin}_new"
             if new_col in combined:
-                combined[isin] = combined[new_col].combine_first(combined.get(isin))
+                if isin in combined.columns:
+                    combined[isin] = combined[new_col].combine_first(combined[isin])
+                else:
+                    combined[isin] = combined[new_col]
                 combined.drop(columns=[new_col], inplace=True)
     else:
         combined = fresh
