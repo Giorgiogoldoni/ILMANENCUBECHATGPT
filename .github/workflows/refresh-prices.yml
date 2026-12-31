@@ -5,6 +5,7 @@ on:
     paths:
       - 'data/price_symbol_map.csv'
       - 'scripts/fetch_prices.py'
+      - 'scripts/build_metrics.py'
       - 'requirements.txt'
       - '.github/workflows/refresh-prices.yml'
   workflow_dispatch:
