@@ -41,7 +41,7 @@ Progetto autonomo per ricerca, classificazione e costruzione di un portafoglio q
 
 ## Stato
 
-Repository inizializzato. Il framework teorico e le classificazioni sono in fase di verifica; nessuna allocazione operativa è ancora attiva.
+Repository inizializzato. Archivio di 25 ETF UCITS candidati creato in `data/etf_universe_candidates.csv`; classificazione e limiti documentati in `docs/ETF_UNIVERSE_REVIEW.md`. Nessun ETF è ancora approvato per il portafoglio e nessuna allocazione o segnalazione operativa è attiva.
 
 ## Avvertenza
 
