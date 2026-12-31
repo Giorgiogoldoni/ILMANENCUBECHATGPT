@@ -1,9 +1,26 @@
 isin,name,listing_exchange,listing_ticker,listing_source,listing_verified_date,provider,provider_symbol,provider_symbol_status
-IE00B4L5Y983,iShares Core MSCI World UCITS ETF,Borsa Italiana ETFplus,SWDA,https://www.borsaitaliana.it/borsa/etf/scheda/IE00B4L5Y983-ETFP.html,2026-12-31,Yahoo Finance,SWDA.MI,VERIFIED — Yahoo quote page
-IE00BKM4GZ66,iShares Core MSCI Emerging Markets IMI UCITS ETF Acc,Borsa Italiana ETFplus,EIMI,https://www.borsaitaliana.it/borsa/etf/scheda/IE00BKM4GZ66-ETFP.html,2026-12-31,Yahoo Finance,EIMI.MI,VERIFIED — Yahoo quote page
-IE00B53QDK08,iShares MSCI Japan UCITS ETF,Borsa Italiana ETFplus,CSJP,https://www.borsaitaliana.it/borsa/etf/scheda/IE00B53QDK08-ETFP.html,2026-12-31,Yahoo Finance,,NOT VERIFIED
-IE00B52MJY50,iShares Core MSCI Pacific ex Japan UCITS ETF Acc,Borsa Italiana ETFplus,CSPXJ,https://www.borsaitaliana.it/borsa/etf/scheda/IE00B52MJY50-ETFP.html,2026-12-31,Yahoo Finance,,NOT VERIFIED
-IE00BP3QZ825,iShares Edge MSCI World Momentum Factor UCITS ETF Acc,Borsa Italiana ETFplus,IWMO,https://www.borsaitaliana.it/borsa/etf/scheda/IE00BP3QZ825-ETFP.html,2026-12-31,Yahoo Finance,IWMO.MI,VERIFIED — Yahoo quote page
-IE00BP3QZB59,iShares Edge MSCI World Value Factor UCITS ETF Acc,Borsa Italiana ETFplus,IWVL,https://www.borsaitaliana.it/borsa/etf/scheda/IE00BP3QZB59-ETFP.html,2026-12-31,Yahoo Finance,,NOT VERIFIED
-IE00BG47KH54,Vanguard Global Aggregate Bond UCITS ETF EUR Hedged Acc,Borsa Italiana ETFplus,VAGF,https://www.borsaitaliana.it/borsa/etf/scheda/IE00BG47KH54-ETFP.html,2026-12-31,Yahoo Finance,VAGF.MI,VERIFIED — Yahoo history page
-LU0290358497,Xtrackers II EUR Overnight Rate Swap UCITS ETF 1C,Borsa Italiana ETFplus,XEON,https://www.borsaitaliana.it/borsa/etf/scheda/LU0290358497-ETFP.html,2026-12-31,Yahoo Finance,,NOT VERIFIED
+IE00B4L5Y983,iShares Core MSCI World UCITS ETF,Borsa Italiana ETFplus,SWDA,https://www.borsaitaliana.it/borsa/etf/scheda/IE00B4L5Y983-ETFP.html,2026-12-31,Yahoo Finance,SWDA.MI,VERIFIED — Yahoo Finance quote/history page; verify adjusted-close API coverage in ingestion
+IE00BKM4GZ66,iShares Core MSCI Emerging Markets IMI UCITS ETF (Acc),Borsa Italiana ETFplus,EIMI,https://www.borsaitaliana.it/borsa/etf/scheda/IE00BKM4GZ66-ETFP.html,2026-12-31,Yahoo Finance,EIMI.MI,VERIFIED — Yahoo Finance quote/history page; verify adjusted-close API coverage in ingestion
+IE00B53QDK08,iShares MSCI Japan UCITS ETF USD (Acc),Borsa Italiana ETFplus,CSJP,https://www.borsaitaliana.it/borsa/etf/scheda/IE00B53QDK08-ETFP.html,2026-12-31,Yahoo Finance,,PENDING
+IE00B52MJY50,iShares Core MSCI Pacific ex Japan UCITS ETF (Acc),Borsa Italiana ETFplus,CSPXJ,https://www.borsaitaliana.it/borsa/etf/scheda/IE00B52MJY50-ETFP.html,2026-12-31,Yahoo Finance,,PENDING
+IE00BJ5JPG56,iShares MSCI China UCITS ETF USD (Acc),,,,,Yahoo Finance,,PENDING
+IE00BF4RFH31,iShares MSCI World Small Cap UCITS ETF,,,,,Yahoo Finance,,PENDING
+IE0007TPRF31,Vanguard FTSE Global Small-Cap UCITS ETF USD Accumulating,,,,,Yahoo Finance,,PENDING
+IE00BP3QZ825,iShares Edge MSCI World Momentum Factor UCITS ETF (Acc),Borsa Italiana ETFplus,IWMO,https://www.borsaitaliana.it/borsa/etf/scheda/IE00BP3QZ825-ETFP.html,2026-12-31,Yahoo Finance,IWMO.MI,VERIFIED — Yahoo Finance quote/history page; verify adjusted-close API coverage in ingestion
+IE00BP3QZB59,iShares Edge MSCI World Value Factor UCITS ETF,Borsa Italiana ETFplus,IWVL,https://www.borsaitaliana.it/borsa/etf/scheda/IE00BP3QZB59-ETFP.html,2026-12-31,Yahoo Finance,,PENDING
+IE00BP3QZ601,iShares Edge MSCI World Quality Factor UCITS ETF (Acc),,,,,Yahoo Finance,,PENDING
+IE00B8FHGS14,iShares Edge MSCI World Minimum Volatility UCITS ETF USD (Acc),,,,,Yahoo Finance,,PENDING
+IE00BD1F4L37,iShares Edge MSCI USA Quality Factor UCITS ETF,,,,,Yahoo Finance,,PENDING
+LU1681042518,Amundi MSCI Europe Value Factor UCITS ETF EUR,,,,,Yahoo Finance,,PENDING
+LU1681041460,Amundi MSCI Europe Momentum Factor UCITS ETF EUR (C),,,,,Yahoo Finance,,PENDING
+IE00BG47KH54,Vanguard Global Aggregate Bond UCITS ETF EUR Hedged Accumulating,Borsa Italiana ETFplus,VAGF,https://www.borsaitaliana.it/borsa/etf/scheda/IE00BG47KH54-ETFP.html,2026-12-31,Yahoo Finance,VAGF.MI,VERIFIED — Yahoo Finance quote/history page; verify adjusted-close API coverage in ingestion
+IE00BYZ28V50,iShares Global Government Bond UCITS ETF (Acc),,,,,Yahoo Finance,,PENDING
+IE0008U15456,iShares Core EUR Government Bond UCITS ETF EUR (Acc),,,,,Yahoo Finance,,PENDING
+IE00B0M62X26,iShares EUR Inflation Linked Govt Bond UCITS ETF,,,,,Yahoo Finance,,PENDING
+IE00BGYWT403,Vanguard EUR Corporate Bond UCITS ETF Accumulating,,,,,Yahoo Finance,,PENDING
+IE00BF3N7094,iShares EUR High Yield Corporate Bond UCITS ETF EUR (Acc),,,,,Yahoo Finance,,PENDING
+IE00BF541080,VanEck Emerging Markets High Yield Bond UCITS ETF,,,,,Yahoo Finance,,PENDING
+IE00BKY4W127,WisdomTree Broad Commodities UCITS ETF - USD Acc,,,,,Yahoo Finance,,PENDING
+LU0290358497,Xtrackers II EUR Overnight Rate Swap UCITS ETF 1C,Borsa Italiana ETFplus,XEON,https://www.borsaitaliana.it/borsa/etf/scheda/LU0290358497-ETFP.html,2026-12-31,Yahoo Finance,,PENDING — provider symbol not verified
+LU1708330318,Amundi Core Global Aggregate Bond UCITS ETF EUR Hedged Acc,,,,,Yahoo Finance,,PENDING
+LU0908508731,Xtrackers Global Government Bond UCITS ETF 5C,,,,,Yahoo Finance,,PENDING
