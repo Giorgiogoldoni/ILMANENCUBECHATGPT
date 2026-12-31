@@ -10,8 +10,10 @@ Le colonne del file `data/prices/adjusted_close.csv` sono sempre ISIN, non ticke
 - EIMI.MI — IE00BKM4GZ66
 - IWMO.MI — IE00BP3QZ825
 - VAGF.MI — IE00BG47KH54
+- CSPXJ.MI — IE00B52MJY50
+- IWVL.MI — IE00BP3QZB59
 
-Gli altri 21 candidati restano esclusi finché il simbolo del provider non è verificato. Non viene applicato automaticamente il suffisso `.MI` a un ticker.
+Gli altri 19 candidati restano esclusi finché il simbolo del provider non è verificato. Non viene applicato automaticamente il suffisso `.MI` a un ticker.
 
 ## Esecuzione
 Il workflow `Refresh verified ETF prices` può essere avviato manualmente e ha una pianificazione nei giorni feriali alle 17:30 UTC. Scarica i prezzi, calcola metriche e correlazioni, e committa gli aggiornamenti.
