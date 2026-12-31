@@ -17,7 +17,7 @@ Progetto autonomo per ricerca, classificazione e costruzione di un portafoglio q
 - Prima versione del motore quantitativo aggiunta: rendimento annualizzato, volatilità, massimo drawdown, momentum 12-1 e matrice di correlazione.
 - Test automatici e workflow GitHub Actions aggiunti.
 - Prime 5 linee Borsa Italiana verificate per ISIN; simboli del provider prezzi ancora da verificare.
-- Pipeline prezzi attiva per 4 simboli Yahoo verificati; 21 candidati restano in attesa di mappatura. Nessun ETF approvato, nessuna allocazione o segnalazione operativa attiva.
+- Pipeline prezzi attiva per 6 simboli Yahoo verificati; 19 candidati restano in attesa di mappatura. Nessun ETF approvato, nessuna allocazione o segnalazione operativa attiva.
 
 ## Prossime fasi
 1. Verificare ISIN e linee negoziabili su Fineco.
