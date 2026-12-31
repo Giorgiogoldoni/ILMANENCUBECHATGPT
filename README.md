@@ -16,6 +16,7 @@ Progetto autonomo per ricerca, classificazione e costruzione di un portafoglio q
 - Negoziabilità Fineco non ancora verificata: nessuno dei 25 è certificato come acquistabile su Fineco.
 - Prima versione del motore quantitativo aggiunta: rendimento annualizzato, volatilità, massimo drawdown, momentum 12-1 e matrice di correlazione.
 - Test automatici e workflow GitHub Actions aggiunti.
+- Prime 5 linee Borsa Italiana verificate per ISIN; simboli del provider prezzi ancora da verificare.
 - Nessuna serie prezzi reale collegata; nessun ETF approvato, nessuna allocazione o segnalazione operativa attiva.
 
 ## Prossime fasi
@@ -30,6 +31,8 @@ Progetto autonomo per ricerca, classificazione e costruzione di un portafoglio q
 - [Revisione universo ETF](docs/ETF_UNIVERSE_REVIEW.md)
 - [Verifica Fineco](docs/FINECO_TRADABILITY_CHECK.md)
 - [Motore quantitativo v1](docs/QUANT_ENGINE_V1.md)
+- [Mappatura linee e simboli prezzi](docs/LISTING_AND_PRICE_SYMBOL_MAPPING.md)
+- [Registro ISIN → linea → simbolo provider](data/price_symbol_map.csv)
 - [Universo ETF CSV](data/etf_universe_candidates.csv)
 
 ## Avvertenza
