@@ -12,6 +12,8 @@ class PriceIngestionTests(unittest.TestCase):
         self.assertEqual(symbols["IE00BKM4GZ66"], "EIMI.MI")
         self.assertEqual(symbols["IE00BP3QZ825"], "IWMO.MI")
         self.assertEqual(symbols["IE00BG47KH54"], "VAGF.MI")
+        self.assertEqual(symbols["IE00B52MJY50"], "CSPXJ.MI")
+        self.assertEqual(symbols["IE00BP3QZB59"], "IWVL.MI")
         self.assertNotIn("LU0290358497", symbols)
 
     @patch("scripts.fetch_prices.yf.download")
