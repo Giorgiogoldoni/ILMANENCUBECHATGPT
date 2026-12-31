@@ -2,47 +2,35 @@
 
 Progetto autonomo per ricerca, classificazione e costruzione di un portafoglio quantitativo di ETF UCITS, ispirato al framework di diversificazione dei rendimenti discusso da Antti Ilmanen.
 
-## Principi di progetto
-
-- Separare la **selezione strategica** degli strumenti dalla **gestione tattica** delle esposizioni.
+## Principi
+- Separare selezione strategica e gestione tattica.
 - Diversificare per fonti di rendimento e rischi economici, non soltanto per area geografica o numero di ETF.
-- Preferire ETF UCITS, quotati su mercati europei e accessibili tramite Fineco; privilegiare classi ad accumulazione quando disponibili.
+- Preferire UCITS, quotazioni europee e accessibilità Fineco da verificare; privilegiare classi ad accumulazione.
 - Escludere la leva dal portafoglio strategico.
-- Usare dati gratuiti e documentare fonte, data di aggiornamento e limiti di copertura.
-- Non generare ordini reali: segnali e pesi sono simulati e soggetti a verifica.
-- Integrare KAMA Cloud soltanto come livello tattico separato, senza dipendenze dal repository KAMACLOUDELASTIC.
+- Usare dati gratuiti documentando fonte, data e limiti.
+- Nessun ordine reale: pesi e segnali saranno simulati e validati.
+- KAMA Cloud, se integrato, resterà un livello tattico separato.
 
-## Fasi
+## Stato del progetto
+- Framework teorico e universo iniziale di 25 ETF candidati documentati.
+- Negoziabilità Fineco non ancora verificata: nessuno dei 25 è certificato come acquistabile su Fineco.
+- Prima versione del motore quantitativo aggiunta: rendimento annualizzato, volatilità, massimo drawdown, momentum 12-1 e matrice di correlazione.
+- Test automatici e workflow GitHub Actions aggiunti.
+- Nessuna serie prezzi reale collegata; nessun ETF approvato, nessuna allocazione o segnalazione operativa attiva.
 
-1. Definizione e verifica del framework teorico: dimensioni, fattori e fonti di rendimento.
-2. Costruzione dell'universo ETF con ISIN, ticker, borsa, valuta, TER, replica, distribuzione/accumulazione e benchmark.
-3. Classificazione multi-etichetta degli ETF: asset class, esposizione geografica, fattore/stile e rischio macro.
-4. Calcolo di rendimento, volatilità, drawdown, correlazioni e contributi al rischio.
-5. Costruzione di un'allocazione strategica e di una componente dinamica con limiti di turnover e concentrazione.
-6. Report quotidiano e storico delle decisioni.
+## Prossime fasi
+1. Verificare ISIN e linee negoziabili su Fineco.
+2. Mappare in modo documentato ISIN → borsa → ticker del fornitore dati.
+3. Collegare una fonte prezzi gratuita e controllare rettifiche, valuta e copertura.
+4. Validare le metriche e sviluppare punteggi Value, Carry, Momentum e Trend.
+5. Solo dopo i test, costruire allocazione, report e dashboard.
 
-## Regole metodologiche
-
-- Nessun ETF viene selezionato sulla sola base della performance recente.
-- Distinguere esposizione dichiarata dal gestore, esposizione stimata dai dati e classificazione del modello.
-- Evitare doppio conteggio di fattori e correlazioni spurie dovute a finestre brevi.
-- Confrontare gli strumenti con benchmark coerenti e includere i costi quando si valuta la performance netta.
-- Ogni segnale deve indicare data del dato, orizzonte, motivazione e livello di confidenza.
-- Prima di attivare pesi dinamici, validare il modello fuori campione e con costi/turnover realistici.
-
-## Struttura prevista
-
-- `config/`: parametri e limiti del portafoglio.
-- `data/`: universo strumenti e metadati.
-- `docs/`: metodologia, fonti e decisioni progettuali.
-- `src/`: acquisizione dati, fattori, rischio e allocazione.
-- `reports/`: output generati.
-- `.github/workflows/`: aggiornamenti e controlli automatici.
-
-## Stato
-
-Repository inizializzato. Archivio di 25 ETF UCITS candidati creato in `data/etf_universe_candidates.csv`; classificazione e limiti documentati in `docs/ETF_UNIVERSE_REVIEW.md`. La negoziabilità su Fineco è ancora da verificare per tutti i 25 ISIN: stato e procedura sono in `docs/FINECO_TRADABILITY_CHECK.md`. Nessun ETF è ancora approvato per il portafoglio e nessuna allocazione o segnalazione operativa è attiva.
+## Documentazione
+- [Framework Ilmanen](docs/ILMANEN_CUBE_FRAMEWORK.md)
+- [Revisione universo ETF](docs/ETF_UNIVERSE_REVIEW.md)
+- [Verifica Fineco](docs/FINECO_TRADABILITY_CHECK.md)
+- [Motore quantitativo v1](docs/QUANT_ENGINE_V1.md)
+- [Universo ETF CSV](data/etf_universe_candidates.csv)
 
 ## Avvertenza
-
-Strumento di ricerca e simulazione, non consulenza finanziaria personalizzata né sistema di esecuzione ordini. I dati possono essere incompleti o ritardati.
+Strumento di ricerca e simulazione, non consulenza finanziaria personalizzata né sistema di esecuzione ordini. Dati e classificazioni possono essere incompleti o ritardati.
