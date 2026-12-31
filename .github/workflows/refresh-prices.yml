@@ -1,5 +1,12 @@
 name: Refresh verified ETF prices
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/price_symbol_map.csv'
+      - 'scripts/fetch_prices.py'
+      - 'requirements.txt'
+      - '.github/workflows/refresh-prices.yml'
   workflow_dispatch:
   schedule:
     - cron: "30 17 * * 1-5"
