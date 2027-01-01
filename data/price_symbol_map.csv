@@ -4,7 +4,7 @@ IE00BKM4GZ66,iShares Core MSCI Emerging Markets IMI UCITS ETF (Acc),Borsa Italia
 IE00B53QDK08,iShares MSCI Japan UCITS ETF USD (Acc),Borsa Italiana ETFplus,CSJP,https://www.borsaitaliana.it/borsa/etf/scheda/IE00B53QDK08-ETFP.html,2026-12-31,Yahoo Finance,CSJP.AS,VERIFIED — Yahoo ETF name match 1.00; 64 observations in last 3 months
 IE00B52MJY50,iShares Core MSCI Pacific ex Japan UCITS ETF (Acc),Borsa Italiana ETFplus,CSPXJ,https://www.borsaitaliana.it/borsa/etf/scheda/IE00B52MJY50-ETFP.html,2026-12-31,Yahoo Finance,CSPXJ.MI,VERIFIED — Yahoo Finance quote/history page
 IE00BJ5JPG56,iShares MSCI China UCITS ETF USD (Acc),,,,,Yahoo Finance,ICHN.SW,VERIFIED — Yahoo ETF name match 1.00; recent history tested
-IE00BF4RFH31,iShares MSCI World Small Cap UCITS ETF,,,,,Yahoo Finance,WSMLN.MX,VERIFIED — Yahoo ETF name match 1.00; recent history tested
+IE00BF4RFH31,iShares MSCI World Small Cap UCITS ETF,,,,,Yahoo Finance,WSML.L,VERIFIED — Yahoo ETF name match 1.00; 63 observations in last 3 months
 IE0007TPRF31,Vanguard FTSE Global Small-Cap UCITS ETF USD Accumulating,,,,,Yahoo Finance,VGSA.DE,VERIFIED — Yahoo ETF name match 1.00; recent history tested
 IE00BP3QZ825,iShares Edge MSCI World Momentum Factor UCITS ETF (Acc),Borsa Italiana ETFplus,IWMO,https://www.borsaitaliana.it/borsa/etf/scheda/IE00BP3QZ825-ETFP.html,2026-12-31,Yahoo Finance,IWMO.MI,VERIFIED — Yahoo Finance quote/history page; verify adjusted-close API coverage in ingestion
 IE00BP3QZB59,iShares Edge MSCI World Value Factor UCITS ETF,Borsa Italiana ETFplus,IWVL,https://www.borsaitaliana.it/borsa/etf/scheda/IE00BP3QZB59-ETFP.html,2026-12-31,Yahoo Finance,IWVL.MI,VERIFIED — Yahoo Finance quote/history page
