@@ -80,7 +80,7 @@ td small{{display:block;color:#718096;font-size:11px;margin-top:3px}}a{{color:#1
 footer{{color:#728091;font-size:12px;padding:18px 2px}}
 @media(max-width:600px){{header{{padding:18px 14px}}main{{padding:14px 10px}}.card{{padding:11px}}}}
 </style></head><body>
-<header><h1>Ilmanen Cube — ETF Universe</h1><div class="sub">Universo UCITS, esposizioni fattoriali e driver di rischio · aggiornato {updated}</div></header>
+<header><h1>Ilmanen Cube — ETF Universe</h1><div class="sub"><a href="cube.html">Apri il Cubo di Ilmanen →</a> · Universo UCITS, esposizioni fattoriali e driver di rischio · aggiornato {updated}</div></header>
 <main><section class="cards">
 <div class="card"><b>{len(funds)}</b><span>ETF candidati</span></div>
 <div class="card"><b>{n_listing}</b><span>Linee Borsa Italiana verificate</span></div>
