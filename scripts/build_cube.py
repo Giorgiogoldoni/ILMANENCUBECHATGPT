@@ -55,7 +55,7 @@ def main():
     for _, fund in funds.iterrows():
         isin, ticker = fund["isin"], fund["ticker"]
         asset_text = fund.get("asset_class", "")
-        style_text = fund.get("style_exposure", "") + " " + fund.get("risk_drivers", "")
+        style_text = fund.get("style_exposure", "")
         risk_text = fund.get("risk_drivers", "") + " " + fund.get("notes", "")
         asset_tags = tags(asset_text, ASSET_RULES)
         style_tags = tags(style_text, STYLE_RULES)
@@ -117,11 +117,11 @@ def main():
     pd.DataFrame(exposure_rows).to_csv(EXPOSURES_OUT, index=False)
     score_df = pd.DataFrame(score_rows)
     # Cross-sectional ranks only where observations pass the quality gate.
-    valid = score_df["momentum_12_1"].replace("", pd.NA).dropna()
-    ranks = valid.astype(float).rank(pct=True)
-    score_df["momentum_percentile"] = score_df["isin"].map({
-        isin: round(float(rank) * 100, 1) for isin, rank in ranks.items()
-    }).fillna("")
+    valid = score_df.loc[score_df["momentum_12_1"] != "", ["isin", "momentum_12_1"]].copy()
+    valid["momentum_12_1"] = valid["momentum_12_1"].astype(float)
+    valid["momentum_percentile"] = valid["momentum_12_1"].rank(pct=True) * 100
+    percentile_map = dict(zip(valid["isin"], valid["momentum_percentile"].round(1)))
+    score_df["momentum_percentile"] = score_df["isin"].map(percentile_map).fillna("")
     score_df.to_csv(SCORES_OUT, index=False)
 
     rows = []
