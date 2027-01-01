@@ -87,11 +87,11 @@ footer{{color:#728091;font-size:12px;padding:18px 2px}}
 <div class="card"><b>{n_provider}</b><span>Simboli Yahoo verificati</span></div>
 <div class="card"><b>{n_series}</b><span>Serie storiche scaricate</span></div>
 </section>
-<div class="note"><strong>Nota:</strong> Le quotazioni Yahoo sono associate all’ISIN tramite una ricerca automatica prudente; i casi dubbi restano esclusi. I dati quantitativi sono descrittivi e non costituiscono segnali o raccomandazioni. La valuta del prezzo dipende dalla linea di quotazione.</div>
+<div class="note"><strong>Nota:</strong> Le quotazioni Yahoo sono associate all’ISIN tramite una ricerca automatica prudente; i casi dubbi restano esclusi. I dati quantitativi sono descrittivi e non costituiscono segnali o raccomandazioni. Le metriche sono calcolate sui prezzi rettificati convertiti in EUR; la conversione usa la valuta della linea di quotazione Yahoo e il cambio giornaliero.</div>
 <div class="toolbar"><input id="filter" type="search" placeholder="Filtra per ticker, ETF, asset class o fattore…" aria-label="Filtra ETF"></div>
 <div class="table-wrap"><table><thead><tr><th>Ticker / ISIN</th><th>ETF</th><th>Classe</th><th>Stile / fattore</th><th>Acc.</th><th>TER</th><th>Borsa Italiana</th><th>Prezzi Yahoo</th><th>Rendimento ann.</th><th>Volatilità ann.</th><th>Max drawdown</th><th>Momentum 12-1</th><th>Ultimo dato</th></tr></thead>
 <tbody id="funds">{''.join(rows)}</tbody></table></div>
-<footer>Fonte prezzi: Yahoo Finance, esclusivamente per simboli marcati come verificati nel registro. Rendimento, volatilità, drawdown e momentum sono calcolati sui prezzi rettificati disponibili; periodi e copertura possono differire tra ETF. Non è un portafoglio approvato né un sistema di segnali operativi.</footer>
+<footer>Fonte prezzi: Yahoo Finance, esclusivamente per simboli marcati come verificati nel registro. Metriche calcolate sui prezzi rettificati convertiti in EUR tramite cambi giornalieri; periodi e copertura possono differire tra ETF. Non è un portafoglio approvato né un sistema di segnali operativi.</footer>
 </main><script>
 document.getElementById('filter').addEventListener('input',function(){{const q=this.value.toLowerCase();document.querySelectorAll('#funds tr').forEach(r=>{{r.hidden=!r.dataset.search.includes(q)}})}});
 </script></body></html>"""
