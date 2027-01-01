@@ -10,6 +10,7 @@ on:
       - 'scripts/build_metrics.py'
       - 'tests/test_price_anomalies.py'
       - 'scripts/build_dashboard.py'
+      - 'scripts/build_cube.py'
       - 'src/metrics.py'
       - 'requirements.txt'
       - '.github/workflows/refresh-prices.yml'
@@ -37,12 +38,13 @@ jobs:
       - run: python scripts/convert_prices_eur.py
       - run: python scripts/build_metrics.py
       - run: python scripts/build_dashboard.py
+      - run: python scripts/build_cube.py
       - name: Commit refreshed prices and metrics
         run: |
-          if [[ -n "$(git status --porcelain data/price_symbol_map.csv data/prices/adjusted_close.csv data/prices/adjusted_close_eur.csv data/prices/adjusted_close_eur_clean.csv reports/ docs/index.html)" ]]; then
+          if [[ -n "$(git status --porcelain data/price_symbol_map.csv data/prices/adjusted_close.csv data/prices/adjusted_close_eur.csv data/prices/adjusted_close_eur_clean.csv reports/ docs/index.html docs/cube.html)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/price_symbol_map.csv data/prices/adjusted_close.csv data/prices/adjusted_close_eur.csv data/prices/adjusted_close_eur_clean.csv reports/ docs/index.html
+            git add data/price_symbol_map.csv data/prices/adjusted_close.csv data/prices/adjusted_close_eur.csv data/prices/adjusted_close_eur_clean.csv reports/ docs/index.html docs/cube.html
             git commit -m "Refresh verified ETF prices and metrics"
             git pull --rebase -X theirs origin main
             git push
