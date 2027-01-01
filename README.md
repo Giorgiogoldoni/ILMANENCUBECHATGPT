@@ -15,23 +15,21 @@ Progetto autonomo per ricerca, classificazione e costruzione di un portafoglio q
 
 ## Stato del progetto
 - Framework teorico e universo iniziale di 25 ETF candidati documentati.
-- Negoziabilità Fineco non ancora verificata: nessuno dei 25 è certificato come acquistabile su Fineco.
 - Prima versione del motore quantitativo aggiunta: rendimento annualizzato, volatilità, massimo drawdown, momentum 12-1 e matrice di correlazione.
 - Test automatici e workflow GitHub Actions aggiunti.
 - Prime 5 linee Borsa Italiana verificate per ISIN; simboli del provider prezzi ancora da verificare.
-- Pipeline prezzi attiva per 6 simboli Yahoo verificati; 19 candidati restano in attesa di mappatura. Nessun ETF approvato, nessuna allocazione o segnalazione operativa attiva.
+- Pipeline prezzi attiva per 6 simboli Yahoo verificati; è stata aggiunta la ricerca automatica e prudente dei simboli mancanti. Nessun ETF approvato, nessuna allocazione o segnalazione operativa attiva.
 
 ## Prossime fasi
-1. Verificare ISIN e linee negoziabili su Fineco.
-2. Mappare in modo documentato ISIN → borsa → ticker del fornitore dati.
-3. Collegare una fonte prezzi gratuita e controllare rettifiche, valuta e copertura.
-4. Validare le metriche e sviluppare punteggi Value, Carry, Momentum e Trend.
+1. Ampliare la mappatura automatica ISIN → simbolo del fornitore dati.
+2. Scaricare e controllare le serie storiche dei 25 candidati.
+3. Verificare copertura, buchi, valuta e rettifiche dei prezzi.
+4. Sviluppare punteggi Value, Carry, Momentum e Trend.
 5. Solo dopo i test, costruire allocazione, report e dashboard.
 
 ## Documentazione
 - [Framework Ilmanen](docs/ILMANEN_CUBE_FRAMEWORK.md)
 - [Revisione universo ETF](docs/ETF_UNIVERSE_REVIEW.md)
-- [Verifica Fineco](docs/FINECO_TRADABILITY_CHECK.md)
 - [Motore quantitativo v1](docs/QUANT_ENGINE_V1.md)
 - [Mappatura linee e simboli prezzi](docs/LISTING_AND_PRICE_SYMBOL_MAPPING.md)
 - [Pipeline prezzi rettificati](docs/PRICE_INGESTION.md)
