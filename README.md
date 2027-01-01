@@ -5,7 +5,7 @@ Progetto autonomo per ricerca, classificazione e costruzione di un portafoglio q
 ## Principi
 - Separare selezione strategica e gestione tattica.
 - Diversificare per fonti di rendimento e rischi economici, non soltanto per area geografica o numero di ETF.
-- Preferire UCITS, quotazioni europee e accessibilità Fineco da verificare; privilegiare classi ad accumulazione.
+- Preferire UCITS e classi ad accumulazione; la priorità operativa è ottenere serie storiche affidabili.
 - Escludere la leva dal portafoglio strategico.
 - Usare dati gratuiti documentando fonte, data e limiti.
 - Nessun ordine reale: pesi e segnali saranno simulati e validati.
