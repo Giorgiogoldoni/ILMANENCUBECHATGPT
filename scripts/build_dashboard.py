@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 UNIVERSE = ROOT / "data" / "etf_universe_candidates.csv"
 METRICS = ROOT / "reports" / "etf_metrics.csv"
 QUALITY = ROOT / "reports" / "data_quality.csv"
+SYMBOL_MAP = ROOT / "data" / "price_symbol_map.csv"
 OUT = ROOT / "docs" / "index.html"
 
 
@@ -27,6 +28,7 @@ def main():
         funds = list(csv.DictReader(handle))
     metrics = pd.read_csv(METRICS, dtype={"instrument": str}).set_index("instrument") if METRICS.exists() else pd.DataFrame()
     quality = pd.read_csv(QUALITY, dtype={"isin": str}).set_index("isin") if QUALITY.exists() else pd.DataFrame()
+    symbol_map = pd.read_csv(SYMBOL_MAP, dtype={"isin": str}).fillna("").set_index("isin") if SYMBOL_MAP.exists() else pd.DataFrame()
 
     rows = []
     for fund in funds:
@@ -34,14 +36,14 @@ def main():
         metric = metrics.loc[isin] if not metrics.empty and isin in metrics.index else None
         q = quality.loc[isin] if not quality.empty and isin in quality.index else None
         ticker = fund.get("ticker", "")
-        symbol = fund.get("price_provider_symbol", "")
+        mapping = symbol_map.loc[isin] if not symbol_map.empty and isin in symbol_map.index else None
+        symbol = str(mapping["provider_symbol"]) if mapping is not None else fund.get("price_provider_symbol", "")
         source = fund.get("listing_source", "") or fund.get("source", "")
         ticker_link = f'<a href="{esc(source)}" target="_blank" rel="noopener">{esc(ticker)}</a>' if source else esc(ticker)
         quote_link = f'<a href="https://finance.yahoo.com/quote/{esc(symbol)}/" target="_blank" rel="noopener">Yahoo</a>' if symbol else "—"
         acc = "Sì" if fund.get("accumulating", "").upper() == "YES" else ("No" if fund.get("accumulating", "").upper() == "NO" else "Da verificare")
         listing = "Verificata" if fund.get("borsa_italiana_listing_verified", "").upper() == "YES" else "Da verificare"
-        provider = "Verificato" if (fund.get("price_provider_status", "").startswith("VERIFIED")) else "In attesa"
-        fineco = "Da verificare" if "VERIFICARE" in fund.get("fineco_status", "").upper() else fund.get("fineco_status", "—")
+        provider = "Storico disponibile" if metric is not None else ("Simbolo verificato" if mapping is not None and str(mapping["provider_symbol_status"]).startswith("VERIFIED") else "In attesa")
         get = lambda key: pct(metric[key]) if metric is not None and key in metric.index else "—"
         freshness = str(q["freshness"]) if q is not None and "freshness" in q.index else "—"
         last_date = str(q["last_date"]) if q is not None and "last_date" in q.index else (str(metric["last_date"]) if metric is not None and "last_date" in metric.index else "—")
@@ -50,15 +52,15 @@ def main():
             f'<td><strong>{ticker_link}</strong><small>{esc(isin)}</small></td>'
             f'<td>{esc(fund["name"])}</td><td>{esc(fund.get("asset_class",""))}</td>'
             f'<td>{esc(fund.get("style_exposure",""))}</td><td>{acc}</td><td>{esc(fund.get("ter","—"))}</td>'
-            f'<td>{listing}</td><td>{provider} {quote_link}</td><td>{esc(fineco)}</td>'
+            f'<td>{listing}</td><td>{provider} {quote_link}</td>'
             f'<td>{get("annualized_return")}</td><td>{get("annualized_volatility")}</td>'
             f'<td>{get("max_drawdown")}</td><td>{get("momentum_12_1")}</td>'
             f'<td>{esc(last_date)} <small>{esc(freshness)}</small></td></tr>'
         )
 
     n_listing = sum(f.get("borsa_italiana_listing_verified", "").upper() == "YES" for f in funds)
-    n_provider = sum(f.get("price_provider_status", "").startswith("VERIFIED") for f in funds)
-    n_fineco = sum("VERIFICARE" not in f.get("fineco_status", "").upper() for f in funds)
+    n_provider = sum(str(row.get("provider_symbol_status", "")).startswith("VERIFIED") for _, row in symbol_map.iterrows()) if not symbol_map.empty else 0
+    n_series = len(metrics.index) if not metrics.empty else 0
     updated = pd.Timestamp.utcnow().strftime("%d/%m/%Y %H:%M UTC")
     html_doc = f"""<!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -83,11 +85,11 @@ footer{{color:#728091;font-size:12px;padding:18px 2px}}
 <div class="card"><b>{len(funds)}</b><span>ETF candidati</span></div>
 <div class="card"><b>{n_listing}</b><span>Linee Borsa Italiana verificate</span></div>
 <div class="card"><b>{n_provider}</b><span>Simboli Yahoo verificati</span></div>
-<div class="card"><b>{n_fineco}</b><span>Disponibilità Fineco verificata</span></div>
+<div class="card"><b>{n_series}</b><span>Serie storiche scaricate</span></div>
 </section>
-<div class="note"><strong>Nota:</strong> quotazione su Borsa Italiana, simbolo del provider e disponibilità su Fineco sono verifiche distinte. I dati quantitativi sono descrittivi e non costituiscono segnali o raccomandazioni. La valuta del prezzo dipende dalla linea di quotazione.</div>
+<div class="note"><strong>Nota:</strong> Le quotazioni Yahoo sono associate all’ISIN tramite una ricerca automatica prudente; i casi dubbi restano esclusi. I dati quantitativi sono descrittivi e non costituiscono segnali o raccomandazioni. La valuta del prezzo dipende dalla linea di quotazione.</div>
 <div class="toolbar"><input id="filter" type="search" placeholder="Filtra per ticker, ETF, asset class o fattore…" aria-label="Filtra ETF"></div>
-<div class="table-wrap"><table><thead><tr><th>Ticker / ISIN</th><th>ETF</th><th>Classe</th><th>Stile / fattore</th><th>Acc.</th><th>TER</th><th>Borsa Italiana</th><th>Prezzi Yahoo</th><th>Fineco</th><th>Rendimento ann.</th><th>Volatilità ann.</th><th>Max drawdown</th><th>Momentum 12-1</th><th>Ultimo dato</th></tr></thead>
+<div class="table-wrap"><table><thead><tr><th>Ticker / ISIN</th><th>ETF</th><th>Classe</th><th>Stile / fattore</th><th>Acc.</th><th>TER</th><th>Borsa Italiana</th><th>Prezzi Yahoo</th><th>Rendimento ann.</th><th>Volatilità ann.</th><th>Max drawdown</th><th>Momentum 12-1</th><th>Ultimo dato</th></tr></thead>
 <tbody id="funds">{''.join(rows)}</tbody></table></div>
 <footer>Fonte prezzi: Yahoo Finance, esclusivamente per simboli marcati come verificati nel registro. Rendimento, volatilità, drawdown e momentum sono calcolati sui prezzi rettificati disponibili; periodi e copertura possono differire tra ETF. Non è un portafoglio approvato né una lista di strumenti confermati negoziabili su Fineco.</footer>
 </main><script>
