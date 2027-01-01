@@ -31,14 +31,17 @@ for isin in prices.columns:
     valid = series.dropna()
     last_date = valid.index[-1].date() if not valid.empty else None
     age_days = (today - last_date).days if last_date else None
+    missing_ratio = float(series.loc[valid.index[0]:valid.index[-1]].isna().mean()) if not valid.empty else 1.0
+    coverage_status = "OK" if missing_ratio <= 0.15 else "CHECK"
     quality_rows.append({
         "isin": isin,
         "observations": int(valid.size),
         "first_date": str(valid.index[0].date()) if not valid.empty else "",
         "last_date": str(last_date) if last_date else "",
-        "missing_ratio": float(series.loc[valid.index[0]:valid.index[-1]].isna().mean()) if not valid.empty else 1.0,
+        "missing_ratio": missing_ratio,
+        "coverage_status": coverage_status,
         "latest_age_calendar_days": age_days,
-        "freshness": "OK" if age_days is not None and age_days <= 7 else "CHECK",
+        "freshness": "OK" if age_days is not None and age_days <= 7 and coverage_status == "OK" else "CHECK",
     })
 quality = pd.DataFrame(quality_rows).set_index("isin")
 quality.to_csv(OUT / "data_quality.csv")
