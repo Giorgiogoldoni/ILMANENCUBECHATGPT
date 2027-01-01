@@ -18,3 +18,9 @@ Rendimenti, volatilità, drawdown, momentum e correlazioni sono calcolati esclus
 
 ## Esecuzione
 Il workflow feriale scarica i prezzi raw, converte in EUR, ricalcola metriche e correlazioni, aggiorna dashboard e report, esegue i test e committa i file generati.
+
+
+## Controllo anomalie isolate
+La matrice EUR originale non viene modificata. Prima del calcolo dei rendimenti, il processo crea `data/prices/adjusted_close_eur_clean.csv`: un punto viene escluso dalle metriche soltanto se presenta un salto di almeno il 50% rispetto alla seduta precedente e la seduta successiva torna entro il 20% dal livello precedente. È un filtro mirato ai picchi isolati e reversibili, non una correzione automatica di ogni movimento estremo.
+
+Il report `reports/data_quality.csv` espone numero e date dei punti esclusi. Le serie con anomalie restano marcate `CHECK` anche se il calcolo delle altre metriche prosegue; i prezzi originali restano consultabili per audit. Le soglie sono diagnostiche e vanno riviste se si individuano split, fusioni o eventi societari reali.
