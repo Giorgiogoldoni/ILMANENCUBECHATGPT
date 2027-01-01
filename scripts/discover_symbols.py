@@ -7,7 +7,8 @@ import yfinance as yf
 ROOT = Path(__file__).resolve().parents[1]
 MAP = ROOT / "data" / "price_symbol_map.csv"
 UNIVERSE = ROOT / "data" / "etf_universe_candidates.csv"
-MIN_RECENT_OBSERVATIONS = 45
+MIN_RECENT_OBSERVATIONS = 55
+QUALITY = ROOT / "reports" / "data_quality.csv"
 
 
 def tokens(value):
@@ -58,6 +59,7 @@ def discover(mapping_path=MAP, universe_path=UNIVERSE):
     universe = pd.read_csv(universe_path, dtype=str).fillna("")
     names = dict(zip(universe["isin"], universe["name"]))
     tickers = dict(zip(universe["isin"], universe["ticker"]))
+    quality = pd.read_csv(QUALITY, dtype={"isin": str}).set_index("isin") if QUALITY.exists() else pd.DataFrame()
 
     changed = []
     for i, row in mapping.iterrows():
@@ -65,9 +67,10 @@ def discover(mapping_path=MAP, universe_path=UNIVERSE):
         expected = names.get(isin) or row["name"]
         current = row["provider_symbol"]
         current_count = recent_observations(current) if current else 0
+        historical_gap = float(quality.loc[isin, "missing_ratio"]) if not quality.empty and isin in quality.index else 0.0
 
-        # Keep an already healthy daily series; retry sparse listings.
-        if current and current_count >= MIN_RECENT_OBSERVATIONS:
+        # Keep a healthy daily series; retry symbols with poor full-history coverage.
+        if current and current_count >= MIN_RECENT_OBSERVATIONS and historical_gap <= 0.15:
             continue
 
         candidates = {}
@@ -106,7 +109,8 @@ def discover(mapping_path=MAP, universe_path=UNIVERSE):
             print(f"VERIFIED {isin} <- {symbol}: {count} recent observations; {label}")
         elif current:
             mapping.at[i, "provider_symbol_status"] = (
-                f"VERIFIED — sparse recent history CHECK ({current_count} observations/3mo)"
+                f"VERIFIED — sparse history CHECK ({current_count} observations/3mo; "
+                f"{historical_gap:.1%} missing)"
             )
             print(f"CHECK {isin} <- {current}: sparse recent history ({current_count})")
         else:
