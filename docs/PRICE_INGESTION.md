@@ -7,15 +7,8 @@ Prima del download, `scripts/discover_symbols.py` interroga Yahoo Finance usando
 
 Le colonne del file `data/prices/adjusted_close.csv` sono sempre ISIN, non ticker. Le nuove osservazioni vengono unite allo storico esistente senza sostituire i prezzi precedenti quando la nuova fonte non restituisce una data.
 
-## Simboli attualmente abilitati
-- SWDA.MI — IE00B4L5Y983
-- EIMI.MI — IE00BKM4GZ66
-- IWMO.MI — IE00BP3QZ825
-- VAGF.MI — IE00BG47KH54
-- CSPXJ.MI — IE00B52MJY50
-- IWVL.MI — IE00BP3QZB59
-
-Gli altri candidati vengono ricercati automaticamente a ogni aggiornamento. Non viene applicato automaticamente un suffisso di borsa a un ticker: le corrispondenze ambigue restano escluse.
+## Copertura attuale
+La pipeline ha mappato e scaricato **25 serie su 25 candidati**. Il registro completo ISIN → simbolo è `data/price_symbol_map.csv`. La ricerca automatica prova ISIN, denominazione e ticker; preferisce i simboli con almeno 45 osservazioni negli ultimi tre mesi. Le corrispondenze dubbie restano escluse.
 
 ## Esecuzione
 Il workflow `Refresh verified ETF prices` può essere avviato manualmente e ha una pianificazione nei giorni feriali alle 17:30 UTC. Cerca nuovi simboli, scarica i prezzi, calcola metriche e correlazioni, genera `reports/data_quality.csv` con copertura, ultimo dato e anzianità del dato, e committa gli aggiornamenti.
@@ -25,4 +18,4 @@ Il workflow `Refresh verified ETF prices` può essere avviato manualmente e ha u
 - Una pagina Yahoo attiva conferma l'esistenza del simbolo, ma non garantisce copertura storica continua né assenza di revisioni del provider.
 - I dati possono avere ritardi, buchi o correzioni; `reports/data_quality.csv` rende visibili copertura, missing ratio e freschezza (OK fino a 7 giorni di calendario, altrimenti CHECK).
 - Il motore resta descrittivo: nessun segnale, peso o ordine viene generato.
-- La ricerca automatica non garantisce una corrispondenza perfetta dell'ISIN: le associazioni ottenute sono validate sul nome e sullo storico, ma vanno controllate se la denominazione è ambigua.
+- La qualità viene controllata anche sulla copertura: oltre il 15% di date mancanti nella storia disponibile produce `CHECK`. Al primo aggiornamento completo, CSJP e IUSN hanno mostrato copertura insufficiente e sono da migliorare.\n- Le serie conservano la valuta della linea Yahoo utilizzata: i rendimenti non sono ancora convertiti in EUR e non vanno confrontati come rendimenti base-EUR finché non sarà aggiunta la conversione valutaria.\n- La ricerca automatica non certifica l'ISIN in modo nativo: le associazioni sono validate per denominazione e storico, ma i casi ambigui richiedono controllo.
