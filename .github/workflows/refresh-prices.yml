@@ -5,6 +5,7 @@ on:
     paths:
       - 'data/price_symbol_map.csv'
       - 'scripts/fetch_prices.py'
+      - 'scripts/discover_symbols.py'
       - 'scripts/build_metrics.py'
       - 'scripts/build_dashboard.py'
       - 'src/metrics.py'
@@ -27,6 +28,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - run: python scripts/discover_symbols.py
       - run: python scripts/fetch_prices.py
       - run: python scripts/build_metrics.py
       - run: python scripts/build_dashboard.py
