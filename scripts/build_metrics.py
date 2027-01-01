@@ -1,4 +1,4 @@
-"""Build summary metrics and correlations from data/prices/adjusted_close.csv."""
+"""Build metrics from EUR-converted prices; raw prices remain preserved."""
 from pathlib import Path
 import sys
 import pandas as pd
@@ -8,17 +8,15 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.metrics import calculate_metrics, correlation_matrix
+EUR_INPUT = ROOT / "data" / "prices" / "adjusted_close_eur.csv"
 INPUT = ROOT / "data" / "prices" / "adjusted_close.csv"
 OUT = ROOT / "reports"
 OUT.mkdir(exist_ok=True)
 
-if not INPUT.exists():
-    raise SystemExit(
-        "Missing data/prices/adjusted_close.csv. Add a date-indexed adjusted-close "
-        "CSV; columns should use ETF ISINs to avoid ticker ambiguity."
-    )
-
-prices = pd.read_csv(INPUT, index_col=0, parse_dates=True)
+# Never mix currencies: use EUR matrix when available, otherwise fail explicitly.
+if not EUR_INPUT.exists():
+    raise SystemExit("Missing data/prices/adjusted_close_eur.csv. Run scripts/convert_prices_eur.py first.")
+prices = pd.read_csv(EUR_INPUT, index_col=0, parse_dates=True)
 metrics = calculate_metrics(prices)
 corr = correlation_matrix(prices)
 metrics.to_csv(OUT / "etf_metrics.csv")
@@ -42,9 +40,9 @@ for isin in prices.columns:
         "coverage_status": coverage_status,
         "latest_age_calendar_days": age_days,
         "freshness": "OK" if age_days is not None and age_days <= 7 and coverage_status == "OK" else "CHECK",
+        "price_currency": "EUR",
     })
 quality = pd.DataFrame(quality_rows).set_index("isin")
 quality.to_csv(OUT / "data_quality.csv")
-print(f"Created metrics for {len(metrics)} instruments from {len(prices)} price rows.")
-print(f"Data quality report: {len(quality)} ISINs; freshness checks written to reports/data_quality.csv.")
-
+print(f"Created EUR metrics for {len(metrics)} instruments from {len(prices)} price rows.")
+print(f"Data quality report: {len(quality)} ISINs; all metrics expressed in EUR.")
