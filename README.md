@@ -17,15 +17,15 @@ Progetto autonomo per ricerca, classificazione e costruzione di un portafoglio q
 - Framework teorico e universo iniziale di 25 ETF candidati documentati.
 - Prima versione del motore quantitativo aggiunta: rendimento annualizzato, volatilità, massimo drawdown, momentum 12-1 e matrice di correlazione.
 - Test automatici e workflow GitHub Actions aggiunti.
-- Prime 5 linee Borsa Italiana verificate per ISIN; simboli del provider prezzi ancora da verificare.
-- Pipeline prezzi attiva per 6 simboli Yahoo verificati; è stata aggiunta la ricerca automatica e prudente dei simboli mancanti. Nessun ETF approvato, nessuna allocazione o segnalazione operativa attiva.
+- 8 linee Borsa Italiana verificate; mappatura automatica di 25 simboli Yahoo e scarico storico per tutti i 25 candidati.
+- Pipeline storica attiva su 25 ETF. Due serie (CSJP e IUSN) presentano buchi e sono marcate CHECK; la valuta delle quotazioni non è ancora uniformata in EUR. Nessun ETF approvato, nessuna allocazione o segnalazione operativa attiva.
 
 ## Prossime fasi
-1. Ampliare la mappatura automatica ISIN → simbolo del fornitore dati.
-2. Scaricare e controllare le serie storiche dei 25 candidati.
-3. Verificare copertura, buchi, valuta e rettifiche dei prezzi.
+1. Migliorare le due serie con copertura insufficiente (CSJP e IUSN).
+2. Uniformare in EUR le serie quotate in valute diverse.
+3. Validare prezzi rettificati, copertura e finestre storiche comparabili.
 4. Sviluppare punteggi Value, Carry, Momentum e Trend.
-5. Solo dopo i test, costruire allocazione, report e dashboard.
+5. Solo dopo i test, costruire allocazione e simulazione.
 
 ## Documentazione
 - [Framework Ilmanen](docs/ILMANEN_CUBE_FRAMEWORK.md)
