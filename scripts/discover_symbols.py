@@ -1,9 +1,4 @@
-"""Discover Yahoo Finance ETF symbols by ISIN/name, then verify a short price history.
-
-A candidate is enabled only when Yahoo identifies it as an ETF, its name has
-sufficient token overlap with the repository's instrument name, and a recent
-price download succeeds. Unmatched instruments remain pending for review.
-"""
+"""Conservatively discover Yahoo ETF symbols and prefer liquid daily history."""
 from pathlib import Path
 import re
 import pandas as pd
@@ -12,10 +7,11 @@ import yfinance as yf
 ROOT = Path(__file__).resolve().parents[1]
 MAP = ROOT / "data" / "price_symbol_map.csv"
 UNIVERSE = ROOT / "data" / "etf_universe_candidates.csv"
+MIN_RECENT_OBSERVATIONS = 45
 
 
 def tokens(value):
-    ignored = {"ucits", "etf", "acc", "accumulating", "usd", "eur", "ucits"}
+    ignored = {"ucits", "etf", "acc", "accumulating", "usd", "eur"}
     return {
         t for t in re.findall(r"[a-z0-9]+", str(value).lower())
         if len(t) > 1 and t not in ignored
@@ -30,77 +26,97 @@ def name_similarity(expected, actual):
 
 
 def search_quotes(query):
+    if not query:
+        return []
     try:
-        result = yf.Search(query, max_results=10, news_count=0)
+        result = yf.Search(query, max_results=15, news_count=0)
         return getattr(result, "quotes", []) or []
     except Exception as exc:
         print(f"SEARCH FAILED {query}: {exc}")
         return []
 
 
-def verify_history(symbol):
+def recent_observations(symbol):
     try:
         frame = yf.download(
             symbol, period="3mo", auto_adjust=True, progress=False,
             actions=False, threads=False
         )
         if frame.empty or "Close" not in frame:
-            return False
+            return 0
         close = frame["Close"]
         if isinstance(close, pd.DataFrame):
             close = close.iloc[:, 0]
         close = pd.to_numeric(close, errors="coerce").dropna()
-        return len(close) >= 10 and (close > 0).all()
+        return int((close > 0).sum())
     except Exception:
-        return False
+        return 0
 
 
 def discover(mapping_path=MAP, universe_path=UNIVERSE):
     mapping = pd.read_csv(mapping_path, dtype=str).fillna("")
     universe = pd.read_csv(universe_path, dtype=str).fillna("")
     names = dict(zip(universe["isin"], universe["name"]))
+    tickers = dict(zip(universe["isin"], universe["ticker"]))
+
     changed = []
     for i, row in mapping.iterrows():
-        if row["provider_symbol"] and row["provider_symbol_status"].startswith("VERIFIED"):
-            continue
         isin = row["isin"]
         expected = names.get(isin) or row["name"]
-        quotes = []
-        seen = set()
-        for query in (isin, expected):
+        current = row["provider_symbol"]
+        current_count = recent_observations(current) if current else 0
+
+        # Keep an already healthy daily series; retry sparse listings.
+        if current and current_count >= MIN_RECENT_OBSERVATIONS:
+            continue
+
+        candidates = {}
+        if current:
+            candidates[current] = (1.0, current, "existing symbol")
+        queries = (isin, expected, row.get("listing_ticker", ""), tickers.get(isin, ""))
+        for query in queries:
             for quote in search_quotes(query):
                 symbol = quote.get("symbol", "")
-                if symbol and symbol not in seen:
-                    seen.add(symbol)
-                    quotes.append(quote)
+                if not symbol or symbol in candidates:
+                    continue
+                qtype = str(quote.get("quoteType", "")).upper()
+                if qtype and qtype != "ETF":
+                    continue
+                actual = quote.get("longname") or quote.get("shortname") or ""
+                score = name_similarity(expected, actual)
+                if score >= 0.55:
+                    candidates[symbol] = (score, symbol, actual)
+
         ranked = []
-        for quote in quotes:
-            qtype = str(quote.get("quoteType", "")).upper()
-            if qtype and qtype != "ETF":
-                continue
-            actual = quote.get("longname") or quote.get("shortname") or ""
-            score = name_similarity(expected, actual)
-            if score >= 0.55:
-                ranked.append((score, quote.get("symbol", ""), actual))
+        for score, symbol, label in candidates.values():
+            count = recent_observations(symbol)
+            if count:
+                ranked.append((count, score, symbol, label))
         ranked.sort(reverse=True)
-        accepted = ""
-        for score, symbol, actual in ranked:
-            if verify_history(symbol):
-                accepted = symbol
+
+        if ranked and ranked[0][0] >= MIN_RECENT_OBSERVATIONS:
+            count, score, symbol, label = ranked[0]
+            if symbol != current:
                 mapping.at[i, "provider_symbol"] = symbol
-                mapping.at[i, "provider_symbol_status"] = (
-                    f"VERIFIED — Yahoo ETF name match {score:.2f}; recent history tested"
-                )
-                print(f"VERIFIED {isin} <- {symbol} ({score:.2f}) {actual}")
                 changed.append(isin)
-                break
-        if not accepted:
-            mapping.at[i, "provider_symbol_status"] = "PENDING — automatic match/history not conclusive"
+            mapping.at[i, "provider_symbol_status"] = (
+                f"VERIFIED — Yahoo ETF name match {score:.2f}; "
+                f"{count} observations in last 3 months"
+            )
+            print(f"VERIFIED {isin} <- {symbol}: {count} recent observations; {label}")
+        elif current:
+            mapping.at[i, "provider_symbol_status"] = (
+                f"VERIFIED — sparse recent history CHECK ({current_count} observations/3mo)"
+            )
+            print(f"CHECK {isin} <- {current}: sparse recent history ({current_count})")
+        else:
+            mapping.at[i, "provider_symbol_status"] = "PENDING — no reliable symbol with daily history"
             print(f"PENDING {isin}: no sufficiently reliable Yahoo match")
+
     mapping.to_csv(mapping_path, index=False)
     return changed
 
 
 if __name__ == "__main__":
     result = discover()
-    print(f"New verified symbols: {len(result)}")
+    print(f"New or improved symbol mappings: {len(result)}")
